@@ -10,9 +10,8 @@
 //   4. Holds the tilt for a moment, then returns the flap to the middle.
 //
 // Wiring (change the pin below if yours is different):
-//   Servo signal   -> GPIO 25
-//   Servo power (red) -> separate 5-6V supply (buck converter), NOT the ESP32 pin
-//   Servo ground, supply ground and ESP32 GND must all be joined together.
+//   Servo signal   -> GPIO 21
+//   Servo ground   -> ESP32 GND
 //
 // The servo sits in the middle of the flap. At CENTER_ANGLE the flap is level (closed).
 // WET_ANGLE tilts it one way and DRY_ANGLE tilts it the other way.
