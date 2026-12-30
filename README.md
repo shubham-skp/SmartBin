@@ -26,20 +26,9 @@ The classification decision is made on the phone/web page side (the UI includes 
 | Built-in status LED | `GPIO 2` (on while flap is tilted) |
 | Servo GND | Shared with ESP32 GND |
 
-## Project structure
-
-```text
-.
-├── platformio.ini      # PlatformIO config (ESP32 + Arduino)
-├── src/main.cpp        # ESP32 firmware (Wi-Fi AP, WebSocket, servo control)
-└── data/
-    ├── index.html      # Web UI served by the ESP32
-    └── tf.min.js.gz    # Bundled TensorFlow.js asset for the web UI
-```
-
 ## Requirements
 
-- [PlatformIO](https://platformio.org/) (VS Code extension or PlatformIO Core CLI)
+- [PlatformIO Core CLI](https://docs.platformio.org/en/latest/core/installation/index.html) (`pio` binary)
 - USB cable/driver for your ESP32 board
 
 ## Run
@@ -92,13 +81,13 @@ The classification decision is made on the phone/web page side (the UI includes 
 
 Tune these values in [`src/main.cpp`](src/main.cpp):
 
-- `AP_SSID` / `AP_PASS` — Wi-Fi access point name and password
-- `SERVO_PIN` — servo signal pin
-- `CENTER_ANGLE` / `WET_ANGLE` / `DRY_ANGLE` — flap positions (swap wet/dry if reversed)
-- `TILT_MS` — how long the flap stays tilted
-- `COOLDOWN_MS` — delay before accepting the next command
+- `AP_SSID` / `AP_PASS` - Wi-Fi access point name and password
+- `SERVO_PIN` - servo signal pin
+- `CENTER_ANGLE` / `WET_ANGLE` / `DRY_ANGLE` - flap positions (swap wet/dry if reversed)
+- `TILT_MS` - how long the flap stays tilted
+- `COOLDOWN_MS` - delay before accepting the next command
 
 ## Notes
 
 - If the web page does not load, make sure you ran `pio run -t uploadfs`.
-- Default AP credentials are for local/demo use — change them before real deployment.
+- Default AP credentials are for local/demo use - change them before real deployment.
