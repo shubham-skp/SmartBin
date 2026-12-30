@@ -77,6 +77,17 @@ The classification decision is made on the phone/web page side (the UI includes 
    - `DRY` -> dry side
    - `UNK` -> no action
 
+### Camera blocked on HTTP pages
+
+Browsers treat `getUserMedia` (camera access) as a secure-context feature, so on plain `http://192.168.4.1` the page may show a camera-inaccessible error. To allow the camera on this local HTTP address:
+
+- **Chrome on Android (or Chrome/Chromium on a laptop):**
+  1. Open `chrome://flags/#unsafely-treat-insecure-origin-as-secure` (or open `chrome://flags` and search for `unsafely treat insecure origin as secure`).
+  2. In the origin text box, enter `http://192.168.4.1`.
+  3. Set the flag to **Enabled** and tap **Relaunch**.
+  4. Make sure you are connected to the `SmartBin` Wi-Fi, reload `http://192.168.4.1`, tap **Start camera**, and allow camera permission.
+  - Other Chromium-based browsers have the same flag under their own scheme (e.g. `edge://flags`, `brave://flags`).
+
 ## Configuration
 
 Tune these values in [`src/main.cpp`](src/main.cpp):
